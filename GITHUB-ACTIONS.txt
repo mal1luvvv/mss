@@ -1,0 +1,29 @@
+AutoMaster Assistant · сборка Windows x64 через GitHub Actions
+
+1. Создать отдельный репозиторий GitHub. Для закрытой сборки выбрать Private.
+2. Распаковать исходный ZIP. Перенести его содержимое в корень репозитория,
+   сохранив папку .github, файл .gitignore и структуру Source и Tests.
+   При использовании Git команды выполняются в распакованной папке:
+
+   git init -b main
+   git add .
+   git commit -m "Add AutoMaster Assistant and Windows build"
+   git remote add origin https://github.com/OWNER/REPOSITORY.git
+   git push -u origin main
+
+3. Первый push в main или master запускает Build Windows x64. Повторный запуск
+   доступен в Actions → Build Windows x64 → Run workflow.
+4. После успешного запуска открыть его страницу в Actions и скачать
+   AutoMaster-Assistant-Windows-x64.zip в разделе Artifacts.
+   Внутри будут AutoMaster Assistant.vst3, AutoMaster Assistant.exe и чек-лист.
+   AutoMaster-Editor-Previews содержит снимки нативного окна JUCE
+   в пустом состоянии и с результатами анализа тестового тона.
+5. Распаковать ZIP и перенести папку AutoMaster Assistant.vst3 целиком в
+   C:\Program Files\Common Files\VST3. Запустить рескан в FL Studio.
+   Порядок проверки звука описан в FL-STUDIO-CHECKLIST.txt.
+
+Workflow получает JUCE 7.0.12 из официального репозитория, собирает обе цели
+на Windows Server 2022 с Visual Studio 2022 и публикует ZIP после прохождения CTest.
+Три теста CTest проверяют DSP, задержку и сквозной звук, анализ и состояние.
+В случае ошибки откройте шаг сборки. Если CTest успел запуститься, его журналы
+будут доступны в артефакте AutoMaster-CTest-logs.
